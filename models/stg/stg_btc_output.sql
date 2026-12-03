@@ -1,9 +1,6 @@
-{{ config(materialized='incremental',incremental_strategy='append')}}
-
-
 with flattened_outputs as (
 select
-tx.hashkey,
+tx.hash_key,
 tx.block_number,
 tx.block_timestamp,
 tx.is_coinbase,
@@ -24,7 +21,7 @@ and tx.block_timestamp >= (select max(block_timestamp) from {{ this }} )
 
 )
 select
-hashkey,
+hash_key,
 block_number,
 block_timestamp,
 is_coinbase,
