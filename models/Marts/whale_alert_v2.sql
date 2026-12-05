@@ -16,8 +16,7 @@ WITH WHALES AS (
 SELECT
     w.output_address,
     w.total_sent,
-    w.tx_count,
-    {{ convert_to_usd('w.total_sent') }} AS total_sent_usd
+    w.tx_count
 
 FROM WHALES w
 
