@@ -1,0 +1,17 @@
+version: 2
+
+exposures:
+  - name: btc_whale_alert_exposure
+    label: Bitcoin Whale Alert Dashboard
+    type: dashboard
+    maturity: low
+    url: https://app.powerbi.com/groups/me/reports/REPORT_ID
+    description: >
+      Bitcoin whale activity and historical USD analysis.
+
+    depends_on:
+      - ref('whale_alert', v=1)
+      - ref('whale_alert_historical')
+
+    owner:
+      name: Adrian Vasquez
